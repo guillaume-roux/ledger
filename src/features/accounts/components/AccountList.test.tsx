@@ -9,7 +9,7 @@ import { AccountList } from './AccountList';
 function renderList(userId = 1) {
   return renderWithProviders(
     <UsersProvider initialUserId={userId}>
-      <AccountList />
+      <AccountList onCreate={jest.fn()} onRename={jest.fn()} />
     </UsersProvider>,
   );
 }

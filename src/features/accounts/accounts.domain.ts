@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { UserIdSchema } from '@/features/users/users.domain';
-import { CurrencySchema, MinorAmountSchema } from '@/shared/money';
+import { UserIdSchema, type UserId } from '@/features/users/users.domain';
+import { CurrencySchema, MinorAmountSchema, toMinor } from '@/shared/money';
 
 export const ACCOUNT_NAME_MAX_LENGTH = 50;
 
@@ -48,6 +48,31 @@ export const ListAccountsQuerySchema = z.object({
     .pipe(UserIdSchema)
     .optional(),
 });
+
+/**
+ * "New account" form. The initial balance is typed as a decimal string and must have at most as
+ * many decimals as the chosen currency allows (SPEC §3).
+ */
+export const CreateAccountFormSchema = z
+  .object({
+    name: AccountNameSchema,
+    currency: CurrencySchema,
+    initialBalance: z.string().trim().regex(/^\d+(\.\d*)?$/, 'Enter an amount of 0 or more.'),
+  })
+  .refine(({ initialBalance, currency }) => toMinor(initialBalance, currency) !== null, {
+    path: ['initialBalance'],
+    message: 'Too many decimals for this currency.',
+    // Run even when the name is invalid, so every field error shows at once.
+    when: ({ issues }) => issues.every((issue) => !['initialBalance', 'currency'].includes(String(issue.path?.[0]))),
+  });
+export type CreateAccountFormValues = z.input<typeof CreateAccountFormSchema>;
+
+/** Turns valid form values into a `POST /api/accounts` body. */
+export function toCreateAccountRequest(values: CreateAccountFormValues, ownerId: UserId): CreateAccountRequest {
+  const initialBalance = toMinor(values.initialBalance, values.currency);
+  if (initialBalance === null) throw new Error('toCreateAccountRequest expects validated form values.');
+  return { ownerId, name: values.name.trim(), currency: values.currency, initialBalance };
+}
 
 /** Orders accounts newest first. */
 export function byNewestFirst(a: Account, b: Account): number {

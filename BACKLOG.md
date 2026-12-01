@@ -19,7 +19,7 @@ Time budget: 2 hours. Ordered task list. Each section ends with lint, typecheck,
 ## 3. Accounts
 - [x] Domain + service + `GET/POST /api/accounts`, `PATCH /api/accounts/:id`
 - [x] Queries + "My accounts" list (loading, error, empty)
-- [ ] Create and rename dialogs
+- [x] Create and rename dialogs
 
 ## 4. Transfers
 - [ ] `fx.domain`: rate table + `convert()`, unit tests

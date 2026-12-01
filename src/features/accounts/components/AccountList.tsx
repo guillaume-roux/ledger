@@ -15,7 +15,12 @@ import { formatMoney } from '@/shared/money';
 import type { Account } from '../accounts.domain';
 import { useAccounts } from '../accounts.queries';
 
-export function AccountList() {
+type AccountListProps = {
+  onCreate: () => void;
+  onRename: (account: Account) => void;
+};
+
+export function AccountList({ onCreate, onRename }: AccountListProps) {
   const { currentUserId } = useCurrentUser();
   const { data: accounts, isPending, isError, refetch, isRefetching } = useAccounts(currentUserId);
 
@@ -42,7 +47,12 @@ export function AccountList() {
         <Typography variant="h6" component="h2" gutterBottom>
           No accounts yet
         </Typography>
-        <Typography color="text.secondary">Create your first account to start managing your money.</Typography>
+        <Typography color="text.secondary" sx={{ mb: 3 }}>
+          Create your first account to start managing your money.
+        </Typography>
+        <Button variant="contained" onClick={onCreate}>
+          Create an account
+        </Button>
       </Paper>
     );
   }
@@ -52,14 +62,14 @@ export function AccountList() {
       {accounts.map((account, index) => (
         <Fragment key={account.id}>
           {index > 0 && <Divider component="li" aria-hidden />}
-          <AccountRow account={account} />
+          <AccountRow account={account} onRename={() => onRename(account)} />
         </Fragment>
       ))}
     </Paper>
   );
 }
 
-function AccountRow({ account }: { account: Account }) {
+function AccountRow({ account, onRename }: { account: Account; onRename: () => void }) {
   return (
     <Box
       component="li"
@@ -77,6 +87,9 @@ function AccountRow({ account }: { account: Account }) {
       <Typography variant="h6" component="p" sx={{ fontVariantNumeric: 'tabular-nums' }}>
         {formatMoney(account.balance, account.currency)}
       </Typography>
+      <Button size="small" onClick={onRename} aria-label={`Rename ${account.name}`}>
+        Rename
+      </Button>
     </Box>
   );
 }
