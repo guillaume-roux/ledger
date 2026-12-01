@@ -4,7 +4,7 @@ Time budget: 2 hours. Ordered task list. Each section ends with lint, typecheck,
 
 ## 0. Setup
 - [x] Scaffold Next.js app, MUI, TanStack Query, Jest + MSW
-- [ ] App shell: app bar, page container
+- [x] App shell: app bar, page container
 
 ## 1. Foundations
 - [ ] `shared/money`: currencies, exponents, decimal ↔ minor units, `formatMoney`
