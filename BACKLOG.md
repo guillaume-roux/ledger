@@ -7,10 +7,10 @@ Time budget: 2 hours. Ordered task list. Each section ends with lint, typecheck,
 - [x] App shell: app bar, page container
 
 ## 1. Foundations
-- [ ] `shared/money`: currencies, exponents, decimal ↔ minor units, `formatMoney`
-- [ ] `shared/http`: fetch wrapper, `ApiError`
-- [ ] `server/store.ts`: in-memory store, seed data (SPEC §6), reset for tests
-- [ ] Route handler helper: domain errors → status + error body
+- [x] `shared/money`: currencies, exponents, decimal ↔ minor units, `formatMoney`
+- [x] `shared/http`: fetch wrapper, `ApiError`
+- [x] `server/store.ts`: in-memory store, seed data (SPEC §6), reset for tests
+- [x] Route handler helper: domain errors → status + error body
 
 ## 2. Users
 - [ ] `GET /api/users`, `users.queries`

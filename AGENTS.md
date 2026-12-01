@@ -37,8 +37,10 @@ src/
 │   ├── transfers/          # same shape
 │   ├── users/              # seeded users + current user (users.context.tsx, cookie-backed)
 │   └── fx/                 # fx.domain.ts only: static rates + convert()
-├── server/store.ts         # In-memory store + seed data
-└── shared/                 # Money helpers, fetch wrapper, generic UI
+├── server/
+│   ├── store.ts            # In-memory store + seed data, resetStore() for tests
+│   └── route.ts            # handle(), parseJson(), DomainError → { error: { code, message } }
+└── shared/                 # money.ts, errors.ts (error codes), http.ts (apiFetch, ApiError), generic UI
 ```
 
 | File | Role |
