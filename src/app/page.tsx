@@ -1,9 +1,5 @@
-import Typography from '@mui/material/Typography';
+import { MyAccounts } from '@/features/accounts/components/MyAccounts';
 
 export default function HomePage() {
-  return (
-    <Typography variant="h4" component="h1">
-      My accounts
-    </Typography>
-  );
+  return <MyAccounts />;
 }
