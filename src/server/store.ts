@@ -1,25 +1,14 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import type { Account } from '@/features/accounts/accounts.domain';
+import type { Transfer } from '@/features/transfers/transfers.domain';
 import type { User } from '@/features/users/users.domain';
 import type { Currency } from '@/shared/money';
 
-// The transfer record is a plain shape for now. It switches to the transfers domain's
-// z.infer type once that exists (BACKLOG §4).
 export type UserRecord = User;
 export type AccountRecord = Account;
-
-export type TransferRecord = {
-  id: string;
-  fromAccountId: string;
-  toAccountId: string;
-  debitedAmount: number;
-  debitCurrency: Currency;
-  creditedAmount: number;
-  creditCurrency: Currency;
-  rate: number;
-  createdAt: string;
-};
+/** Saved once and never modified (BR-5). */
+export type TransferRecord = Readonly<Transfer>;
 
 export type Store = {
   users: Map<number, UserRecord>;
