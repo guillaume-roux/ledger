@@ -1,20 +1,13 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
+import type { Account } from '@/features/accounts/accounts.domain';
 import type { User } from '@/features/users/users.domain';
 import type { Currency } from '@/shared/money';
 
-// Account and transfer records are plain shapes for now. They switch to the feature domains'
-// z.infer types (accounts/transfers .domain.ts) once those exist (BACKLOG §3–4).
+// The transfer record is a plain shape for now. It switches to the transfers domain's
+// z.infer type once that exists (BACKLOG §4).
 export type UserRecord = User;
-
-export type AccountRecord = {
-  id: string;
-  ownerId: number;
-  name: string;
-  currency: Currency;
-  balance: number;
-  createdAt: string;
-};
+export type AccountRecord = Account;
 
 export type TransferRecord = {
   id: string;

@@ -17,7 +17,7 @@ Time budget: 2 hours. Ordered task list. Each section ends with lint, typecheck,
 - [x] Current user cookie + `users.context.tsx` + header switcher
 
 ## 3. Accounts
-- [ ] Domain + service + `GET/POST /api/accounts`, `PATCH /api/accounts/:id`
+- [x] Domain + service + `GET/POST /api/accounts`, `PATCH /api/accounts/:id`
 - [ ] Queries + "My accounts" list (loading, error, empty)
 - [ ] Create and rename dialogs
 
