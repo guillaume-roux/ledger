@@ -82,7 +82,7 @@ Only create the files a feature actually needs.
 
 ## 4. Testing
 
-Time budget is 2 hours: test what carries risk, not every file. No end-to-end tests.
+Implementation time budget is 2 hours: test what carries risk, not every file. No end-to-end tests.
 
 - **Domain:** unit tests for conversion and transfer rules (priority).
 - **Service:** a failed transfer leaves balances unchanged (fresh store per test).

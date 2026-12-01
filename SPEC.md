@@ -112,6 +112,6 @@ Error body: `{ error: { code, message } }`. The codes are:
 ## 7. Out of Scope
 
 - Transfer history. Transfers are already saved (BR-5), so it only needs `GET /api/transfers?accountId=` and a "Recent transfers" section.
-- IBAN or other bank identifiers. These are not in the brief, and proper validation (country formats, mod-97 checksum) doesn't fit the time budget.
+- IBAN or other bank identifiers. These are not required, and proper validation (country formats, mod-97 checksum) doesn't fit the time budget.
 - Auth and server-side ownership checks.
 - End-to-end tests.
