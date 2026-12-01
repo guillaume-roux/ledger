@@ -24,6 +24,7 @@ Functional scope and business rules live in [SPEC.md](SPEC.md). Planned work liv
 src/
 ├── app/                    # Routes only: pages compose feature components
 │   ├── page.tsx            # Dashboard of the current user (only page)
+│   ├── _components/        # Client compositions of several features' components (not routed)
 │   └── api/                # Route handlers: parse with zod → call service → respond
 ├── features/
 │   ├── accounts/
@@ -57,6 +58,7 @@ Only create the files a feature actually needs.
 
 **Rules**
 - Imports go `app → features → shared`. `shared/` never imports a feature.
+- A screen that combines components from several features (and the UI state linking them) lives in `app/_components/`, since features can't import each other's components.
 - A feature may import another feature's `domain`, `service`, `queries` or `context`. No cycles: `transfers` may use `accounts` and `fx`; `accounts` may use `users`; never the other way round.
 - No business logic in pages or route handlers.
 - Server data lives only in the TanStack Query cache. The current user comes from `users.context.tsx`. Form state stays in react-hook-form.
