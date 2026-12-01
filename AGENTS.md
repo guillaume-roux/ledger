@@ -23,6 +23,8 @@ Functional scope and business rules live in [SPEC.md](SPEC.md). Planned work liv
 ```
 src/
 ├── app/                    # Routes only: pages compose feature components
+│   ├── layout.tsx          # Root layout: reads the currentUserId cookie, wraps providers, UsersProvider, AppShell
+│   ├── providers.tsx       # QueryClient, MUI theme, CssBaseline
 │   ├── page.tsx            # Dashboard of the current user (only page)
 │   ├── _components/        # Client compositions of several features' components (not routed)
 │   └── api/                # Route handlers: parse with zod → call service → respond
@@ -41,7 +43,10 @@ src/
 ├── server/
 │   ├── store.ts            # In-memory store + seed data, resetStore() for tests
 │   └── route.ts            # handle(), parseJson(), DomainError → { error: { code, message } }
-└── shared/                 # money.ts, errors.ts (error codes), http.ts (apiFetch, ApiError), generic UI
+├── shared/                 # money.ts, date.ts (formatDate), errors.ts (error codes), http.ts (apiFetch, ApiError),
+│                           # theme.ts (MUI theme), ui/ (generic components, e.g. AppShell)
+└── test/                   # Test-only: server.ts (MSW server with every feature's handlers, started in jest.setup.ts),
+                            # render.tsx (renderWithProviders: fresh QueryClient without retries + theme)
 ```
 
 | File | Role |
@@ -59,7 +64,7 @@ Only create the files a feature actually needs.
 **Rules**
 - Imports go `app → features → shared`. `shared/` never imports a feature.
 - A screen that combines components from several features (and the UI state linking them) lives in `app/_components/`, since features can't import each other's components.
-- A feature may import another feature's `domain`, `service`, `queries` or `context`. No cycles: `transfers` may use `accounts` and `fx`; `accounts` may use `users`; never the other way round.
+- A feature may import another feature's `domain`, `service`, `queries` or `context`, and in test code its `mocks` (so handlers share one set of mock data). No cycles: `transfers` may use `accounts` and `fx`; `accounts` may use `users`; never the other way round.
 - No business logic in pages or route handlers.
 - Server data lives only in the TanStack Query cache. The current user comes from `users.context.tsx`. Form state stays in react-hook-form.
 
@@ -81,7 +86,8 @@ Time budget is 2 hours: test what carries risk, not every file. No end-to-end te
 
 - **Domain:** unit tests for conversion and transfer rules (priority).
 - **Service:** a failed transfer leaves balances unchanged (fresh store per test).
-- **Components:** RTL + MSW for the transfer dialog. Query by role or label. Never hit the real network.
+- **Components:** RTL + MSW for the transfer dialog. Render with `renderWithProviders` (`src/test/render.tsx`); the shared MSW server (`src/test/server.ts`) fails on unhandled requests, and tests override handlers with `server.use()`. Query by role or label. Never hit the real network.
+- `src/test/` is imported only by tests and `jest.setup.ts`, never by app code.
 
 ---
 
