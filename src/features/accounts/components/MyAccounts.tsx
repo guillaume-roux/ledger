@@ -11,8 +11,16 @@ import { AccountList } from './AccountList';
 import { CreateAccountDialog } from './CreateAccountDialog';
 import { RenameAccountDialog } from './RenameAccountDialog';
 
+type MyAccountsProps = {
+  /**
+   * Shows the global and per-account "Transfer" actions when set. The page owns the transfer
+   * dialog, since the accounts feature can't depend on transfers (AGENTS.md §2).
+   */
+  onTransfer?: (account?: Account) => void;
+};
+
 /** "My accounts" section of the dashboard: the list, plus the create and rename dialogs. */
-export function MyAccounts() {
+export function MyAccounts({ onTransfer }: MyAccountsProps = {}) {
   const [createOpen, setCreateOpen] = useState(false);
   // The account stays set while the rename dialog closes, so its content doesn't vanish mid-transition.
   const [renameOpen, setRenameOpen] = useState(false);
@@ -30,12 +38,19 @@ export function MyAccounts() {
         <Typography variant="h4" component="h1">
           My accounts
         </Typography>
-        <Button variant="contained" onClick={() => setCreateOpen(true)}>
-          New account
-        </Button>
+        <Stack direction="row" spacing={1}>
+          {onTransfer && (
+            <Button variant="outlined" onClick={() => onTransfer()}>
+              Transfer
+            </Button>
+          )}
+          <Button variant="contained" onClick={() => setCreateOpen(true)}>
+            New account
+          </Button>
+        </Stack>
       </Stack>
 
-      <AccountList onCreate={() => setCreateOpen(true)} onRename={openRename} />
+      <AccountList onCreate={() => setCreateOpen(true)} onRename={openRename} onTransfer={onTransfer} />
 
       <CreateAccountDialog
         open={createOpen}

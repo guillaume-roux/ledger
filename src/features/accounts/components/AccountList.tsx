@@ -18,9 +18,11 @@ import { useAccounts } from '../accounts.queries';
 type AccountListProps = {
   onCreate: () => void;
   onRename: (account: Account) => void;
+  /** Shows a "Transfer" action per account when set. */
+  onTransfer?: (account: Account) => void;
 };
 
-export function AccountList({ onCreate, onRename }: AccountListProps) {
+export function AccountList({ onCreate, onRename, onTransfer }: AccountListProps) {
   const { currentUserId } = useCurrentUser();
   const { data: accounts, isPending, isError, refetch, isRefetching } = useAccounts(currentUserId);
 
@@ -62,14 +64,20 @@ export function AccountList({ onCreate, onRename }: AccountListProps) {
       {accounts.map((account, index) => (
         <Fragment key={account.id}>
           {index > 0 && <Divider component="li" aria-hidden />}
-          <AccountRow account={account} onRename={() => onRename(account)} />
+          <AccountRow
+            account={account}
+            onRename={() => onRename(account)}
+            onTransfer={onTransfer && (() => onTransfer(account))}
+          />
         </Fragment>
       ))}
     </Paper>
   );
 }
 
-function AccountRow({ account, onRename }: { account: Account; onRename: () => void }) {
+type AccountRowProps = { account: Account; onRename: () => void; onTransfer?: () => void };
+
+function AccountRow({ account, onRename, onTransfer }: AccountRowProps) {
   return (
     <Box
       component="li"
@@ -87,9 +95,16 @@ function AccountRow({ account, onRename }: { account: Account; onRename: () => v
       <Typography variant="h6" component="p" sx={{ fontVariantNumeric: 'tabular-nums' }}>
         {formatMoney(account.balance, account.currency)}
       </Typography>
-      <Button size="small" onClick={onRename} aria-label={`Rename ${account.name}`}>
-        Rename
-      </Button>
+      <Stack direction="row" spacing={1}>
+        {onTransfer && (
+          <Button size="small" onClick={onTransfer} aria-label={`Transfer from ${account.name}`}>
+            Transfer
+          </Button>
+        )}
+        <Button size="small" onClick={onRename} aria-label={`Rename ${account.name}`}>
+          Rename
+        </Button>
+      </Stack>
     </Box>
   );
 }
