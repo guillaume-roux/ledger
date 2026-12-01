@@ -13,6 +13,7 @@ const account = (id: string, currency: Account['currency'], balance: number): Ac
 const eur = account('eur', 'EUR', 10000);
 const usd = account('usd', 'USD', 0);
 const jpy = account('jpy', 'JPY', 500);
+const gbp = account('gbp', 'GBP', 0);
 
 describe('checkTransfer', () => {
   it('passes and returns the conversion', () => {
@@ -27,6 +28,7 @@ describe('checkTransfer', () => {
     ['the same account (BR-1)', eur, eur, 100, 'SAME_ACCOUNT'],
     ['a zero amount (BR-4)', eur, usd, 0, 'AMOUNT_TOO_SMALL'],
     ['a negative amount (BR-4)', eur, usd, -1, 'AMOUNT_TOO_SMALL'],
+    ['an amount that converts to 0 (BR-4)', jpy, gbp, 1, 'AMOUNT_TOO_SMALL'],
     ['more than the balance (BR-2)', eur, usd, 10001, 'INSUFFICIENT_FUNDS'],
     ['an empty From account (BR-2)', usd, eur, 1, 'INSUFFICIENT_FUNDS'],
   ])('rejects %s', (_, from, to, amount, code) => {
@@ -39,7 +41,7 @@ describe('checkTransfer', () => {
 });
 
 describe('createTransferFormSchema', () => {
-  const accounts = [eur, usd, jpy];
+  const accounts = [eur, usd, jpy, gbp];
   const schema = createTransferFormSchema((id) => accounts.find((a) => a.id === id));
 
   const errors = (values: TransferFormValues) => {
@@ -56,6 +58,7 @@ describe('createTransferFormSchema', () => {
     [{ fromAccountId: 'eur', toAccountId: 'eur', amount: '1' }, { toAccountId: 'Choose a different account.' }],
     [{ fromAccountId: 'eur', toAccountId: 'usd', amount: '-5' }, { amount: 'Enter a positive amount.' }],
     [{ fromAccountId: 'eur', toAccountId: 'usd', amount: '0' }, { amount: 'The amount is too small.' }],
+    [{ fromAccountId: 'jpy', toAccountId: 'gbp', amount: '1' }, { amount: 'The amount is too small.' }],
     [{ fromAccountId: 'eur', toAccountId: 'usd', amount: '1.234' }, { amount: 'Too many decimals for this currency.' }],
     [{ fromAccountId: 'jpy', toAccountId: 'usd', amount: '1.5' }, { amount: 'Too many decimals for this currency.' }],
     [{ fromAccountId: 'eur', toAccountId: 'usd', amount: '100.01' }, { amount: 'The amount exceeds the available balance.' }],

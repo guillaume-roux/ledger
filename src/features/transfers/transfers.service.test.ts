@@ -17,6 +17,7 @@ function seededAccounts() {
     aliceMain: find(1, 'Main'), // EUR 1,250.00
     aliceTravel: find(1, 'Travel'), // USD 300.00
     aliceSavings: find(1, 'Savings'), // CHF 0.00
+    bobMain: find(2, 'Main'), // GBP 980.50
     bobYen: find(2, 'Yen'), // JPY 150,000
   };
 }
@@ -58,8 +59,8 @@ describe('createTransfer', () => {
     createTransfer({ fromAccountId: aliceTravel.id, toAccountId: bobYen.id, amount: 30000 });
 
     expect(getAccount(aliceTravel.id).balance).toBe(0);
-    // $300.00 → ¥44,444.44… → ¥44,444
-    expect(getAccount(bobYen.id).balance).toBe(150000 + 44444);
+    // $300.00 → ¥48,611.11… → ¥48,611
+    expect(getAccount(bobYen.id).balance).toBe(150000 + 48611);
   });
 
   it('saves records that cannot be modified (BR-5)', () => {
@@ -78,6 +79,8 @@ describe('createTransfer', () => {
       ['INSUFFICIENT_FUNDS', (a: ReturnType<typeof seededAccounts>) => ({ fromAccountId: a.aliceMain.id, toAccountId: a.aliceTravel.id, amount: 125001 })],
       ['INSUFFICIENT_FUNDS', (a: ReturnType<typeof seededAccounts>) => ({ fromAccountId: a.aliceSavings.id, toAccountId: a.aliceMain.id, amount: 1 })],
       ['AMOUNT_TOO_SMALL', (a: ReturnType<typeof seededAccounts>) => ({ fromAccountId: a.aliceMain.id, toAccountId: a.aliceTravel.id, amount: 0 })],
+      // ¥1 is worth 0.49 pence, which rounds to 0 (BR-4).
+      ['AMOUNT_TOO_SMALL', (a: ReturnType<typeof seededAccounts>) => ({ fromAccountId: a.bobYen.id, toAccountId: a.bobMain.id, amount: 1 })],
       ['ACCOUNT_NOT_FOUND', (a: ReturnType<typeof seededAccounts>) => ({ fromAccountId: MISSING_ID, toAccountId: a.aliceMain.id, amount: 100 })],
       ['ACCOUNT_NOT_FOUND', (a: ReturnType<typeof seededAccounts>) => ({ fromAccountId: a.aliceMain.id, toAccountId: MISSING_ID, amount: 100 })],
     ])('%s', (code, makeRequest) => {

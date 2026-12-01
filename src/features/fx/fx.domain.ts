@@ -6,7 +6,7 @@ export const RATES: Record<Currency, number> = {
   USD: 1.08,
   GBP: 0.85,
   CHF: 0.95,
-  JPY: 160,
+  JPY: 175,
 };
 
 // Rates as integers (× 10^4), so conversion is exact integer math with no float drift.

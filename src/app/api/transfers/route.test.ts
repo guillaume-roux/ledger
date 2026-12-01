@@ -41,6 +41,10 @@ describe('POST /api/transfers', () => {
     ['the same account', ({ main }) => ({ fromAccountId: main.id, toAccountId: main.id, amount: 1 }), 422, 'SAME_ACCOUNT'],
     ['insufficient funds', ({ savings, main }) => ({ fromAccountId: savings.id, toAccountId: main.id, amount: 1 }), 422, 'INSUFFICIENT_FUNDS'],
     ['a zero amount', ({ main, travel }) => ({ fromAccountId: main.id, toAccountId: travel.id, amount: 0 }), 422, 'AMOUNT_TOO_SMALL'],
+    ['an amount that converts to 0', () => {
+      const [yen, bobMain] = listAccounts(2);
+      return { fromAccountId: yen!.id, toAccountId: bobMain!.id, amount: 1 };
+    }, 422, 'AMOUNT_TOO_SMALL'],
   ] satisfies [string, (a: ReturnType<typeof aliceAccounts>) => unknown, number, string][])(
     'rejects %s',
     async (_, makeBody, status, code) => {

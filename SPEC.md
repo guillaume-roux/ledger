@@ -21,7 +21,7 @@ A web app to view and manage bank accounts and to transfer funds between them.
 
 **Transfer:** `id`, `fromAccountId`, `toAccountId`, `debitedAmount`, `debitCurrency`, `creditedAmount`, `creditCurrency`, `rate`, `createdAt`.
 
-**Rates** (vs EUR, illustrative): `EUR 1`, `USD 1.08`, `GBP 0.85`, `CHF 0.95`, `JPY 160`.
+**Rates** (vs EUR, illustrative): `EUR 1`, `USD 1.08`, `GBP 0.85`, `CHF 0.95`, `JPY 175`.
 
 ## 3. Features
 
@@ -63,7 +63,7 @@ The dashboard of the current user. It is the only page.
 | BR-1 | The From and To accounts must be different. |
 | BR-2 | The From balance must be ≥ the amount, checked on the server when the transfer runs. |
 | BR-3 | The debit, the credit and the transfer record are applied together, or none of them is. |
-| BR-4 | The amount must be > 0, and the converted amount must be > 0. |
+| BR-4 | The amount must be > 0, and the converted amount must be > 0 (e.g. ¥1 to a GBP account fails). |
 | BR-5 | Every successful transfer is saved in the store and never modified. |
 | BR-6 | An account's `ownerId` must reference an existing user. |
 | BR-7 | An account's currency and owner never change. Only its name can change. |
