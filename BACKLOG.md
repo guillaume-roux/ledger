@@ -1,0 +1,33 @@
+# BACKLOG.md
+
+Time budget: 2 hours. Ordered task list. Each section ends with lint, typecheck, tests and build passing (AGENTS.md §5).
+
+## 0. Setup
+- [x] Scaffold Next.js app, MUI, TanStack Query, Jest + MSW
+- [ ] App shell: app bar, page container
+
+## 1. Foundations
+- [ ] `shared/money`: currencies, exponents, decimal ↔ minor units, `formatMoney`
+- [ ] `shared/http`: fetch wrapper, `ApiError`
+- [ ] `server/store.ts`: in-memory store, seed data (SPEC §6), reset for tests
+- [ ] Route handler helper: domain errors → status + error body
+
+## 2. Users
+- [ ] `GET /api/users`, `users.queries`
+- [ ] Current user cookie + `users.context.tsx` + header switcher
+
+## 3. Accounts
+- [ ] Domain + service + `GET/POST /api/accounts`, `PATCH /api/accounts/:id`
+- [ ] Queries + "My accounts" list (loading, error, empty)
+- [ ] Create and rename dialogs
+
+## 4. Transfers
+- [ ] `fx.domain`: rate table + `convert()`, unit tests
+- [ ] Transfer domain + service + `POST /api/transfers`, unit + service tests
+- [ ] Transfer dialog with conversion preview and error codes, component test (MSW)
+
+## 5. Delivery
+- [ ] README: how to run, decisions, trade-offs, what was left out
+
+## Out of scope
+- Transfer history, IBAN, auth / server-side ownership checks, end-to-end tests
