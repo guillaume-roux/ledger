@@ -22,7 +22,7 @@ Time budget: 2 hours. Ordered task list. Each section ends with lint, typecheck,
 - [x] Create and rename dialogs
 
 ## 4. Transfers
-- [ ] `fx.domain`: rate table + `convert()`, unit tests
+- [x] `fx.domain`: rate table + `convert()`, unit tests
 - [ ] Transfer domain + service + `POST /api/transfers`, unit + service tests
 - [ ] Transfer dialog with conversion preview and error codes, component test (MSW)
 
